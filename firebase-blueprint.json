@@ -1,0 +1,511 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-checked administrator presence marker.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdBy", "createdAt"]
+    },
+    "MentorRecord": {
+      "title": "MentorRecord",
+      "description": "Authorized mentor presence record managed by admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "specialty": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "disabled"] },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "specialty", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MentorInvite": {
+      "title": "MentorInvite",
+      "description": "Admin-issued invitation for a mentor account.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "specialty": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "revoked"] },
+        "invitedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "displayName", "specialty", "status", "invitedBy", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe user profile without private PII (email/phone stored separately).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-zA-Z0-9_.\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "bio": { "type": "string", "maxLength": 320 },
+        "role": { "type": "string", "enum": ["student", "mentor", "admin"] },
+        "level": { "type": "string", "enum": ["Explorer", "Learner", "Coder", "Builder", "Master"] },
+        "xp": { "type": "number" },
+        "streak": { "type": "number" },
+        "longestStreak": { "type": "number" },
+        "lessonsCompletedCount": { "type": "number" },
+        "practiceSolvedCount": { "type": "number" },
+        "totalLearningMinutes": { "type": "number" },
+        "ageGroup": { "type": "string", "enum": ["under_13", "13_17", "18_24", "25_34", "35_plus", "unspecified"] },
+        "githubUrl": { "type": "string", "maxLength": 240 },
+        "linkedinUrl": { "type": "string", "maxLength": 240 },
+        "visibility": { "type": "string", "enum": ["public", "members", "private"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "assignedMentorId": { "type": "string", "maxLength": 128 },
+        "lastActiveDate": { "type": "string", "maxLength": 20 },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "role", "level", "xp", "streak", "longestStreak", "lessonsCompletedCount", "practiceSolvedCount", "totalLearningMinutes", "visibility", "status", "joinedAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated PII and private preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "ageGroup": { "type": "string", "enum": ["under_13", "13_17", "18_24", "25_34", "35_plus", "unspecified"] },
+        "reducedMotion": { "type": "boolean" },
+        "soundEnabled": { "type": "boolean" },
+        "remindersEnabled": { "type": "boolean" },
+        "emailNotifications": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "StudentActivity": {
+      "title": "StudentActivity",
+      "description": "Live presence heartbeat and current learning view.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "username": { "type": "string", "maxLength": 32 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "currentView": { "type": "string", "maxLength": 64 },
+        "currentLessonTitle": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["online", "idle", "offline"] },
+        "assignedMentorId": { "type": "string", "maxLength": 128 },
+        "minutesToday": { "type": "number" },
+        "lastHeartbeatAt": { "type": "string", "format": "date-time" },
+        "sessionStartedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "currentView", "status", "minutesToday", "lastHeartbeatAt", "sessionStartedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Learning course catalog entry managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "status": { "type": "string", "enum": ["live", "coming_soon", "archived"] },
+        "lessonsCount": { "type": "number" },
+        "color": { "type": "string", "maxLength": 24 },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "level", "status", "lessonsCount", "order", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Structured course lesson entry managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "estimatedMinutes": { "type": "number" },
+        "xpReward": { "type": "number" },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "title", "summary", "difficulty", "estimatedMinutes", "xpReward", "order", "published", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Per-student lesson completion, bookmarking, and quiz score.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonTitle": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["not_started", "in_progress", "completed"] },
+        "saved": { "type": "boolean" },
+        "quizScore": { "type": "number" },
+        "quizTotal": { "type": "number" },
+        "timeSpentMinutes": { "type": "number" },
+        "assignedMentorId": { "type": "string", "maxLength": 128 },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "courseId", "lessonId", "lessonTitle", "status", "saved", "quizScore", "quizTotal", "timeSpentMinutes", "updatedAt"]
+    },
+    "PracticeSubmission": {
+      "title": "PracticeSubmission",
+      "description": "Student Python practice challenge submission and feedback.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "problemId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "problemTitle": { "type": "string", "maxLength": 120 },
+        "code": { "type": "string", "maxLength": 6000 },
+        "status": { "type": "string", "enum": ["passed", "needs_work"] },
+        "score": { "type": "number" },
+        "feedback": { "type": "string", "maxLength": 600 },
+        "assignedMentorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "problemId", "problemTitle", "code", "status", "score", "feedback", "createdAt"]
+    },
+    "AchievementUnlock": {
+      "title": "AchievementUnlock",
+      "description": "Unlocked student achievement badge.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "badgeId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "xpBonus": { "type": "number" },
+        "unlockedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "badgeId", "title", "description", "xpBonus", "unlockedAt"]
+    },
+    "DailyActivity": {
+      "title": "DailyActivity",
+      "description": "Daily learning activity bucket for heatmaps and trend charts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "minutes": { "type": "number" },
+        "lessonsCount": { "type": "number" },
+        "practiceCount": { "type": "number" },
+        "xpEarned": { "type": "number" },
+        "assignedMentorId": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "date", "minutes", "lessonsCount", "practiceCount", "xpEarned", "updatedAt"]
+    },
+    "StudyGoal": {
+      "title": "StudyGoal",
+      "description": "Personal daily goal or study planner item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["lesson", "practice", "project", "review"] },
+        "targetDate": { "type": "string", "maxLength": 16 },
+        "targetMinutes": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "reminderTime": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "title", "category", "targetDate", "targetMinutes", "completed", "createdAt", "updatedAt"]
+    },
+    "MentorAssignment": {
+      "title": "MentorAssignment",
+      "description": "Admin-managed pairing between a mentor and a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mentorName": { "type": "string", "maxLength": 80 },
+        "studentName": { "type": "string", "maxLength": 80 },
+        "assignedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "mentorId", "studentId", "mentorName", "studentName", "assignedBy", "status", "createdAt", "updatedAt"]
+    },
+    "MentorNote": {
+      "title": "MentorNote",
+      "description": "Private progress note left by a mentor or admin on a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorRole": { "type": "string", "enum": ["mentor", "admin"] },
+        "category": { "type": "string", "enum": ["praise", "progress", "attention", "general"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "authorId", "authorName", "authorRole", "category", "body", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Broadcast announcement from an admin or mentor.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorRole": { "type": "string", "enum": ["admin", "mentor"] },
+        "audience": { "type": "string", "enum": ["all", "students", "mentors", "assigned"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "priority": { "type": "string", "enum": ["normal", "important"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "authorName", "authorRole", "audience", "title", "body", "priority", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Per-user inbox notification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 400 },
+        "type": { "type": "string", "enum": ["lesson", "achievement", "announcement", "reminder", "system", "mentor"] },
+        "read": { "type": "boolean" },
+        "linkView": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientUid", "title", "body", "type", "read", "createdAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Discussion thread or shared Python project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorUsername": { "type": "string", "maxLength": 32 },
+        "authorPhotoURL": { "type": "string", "maxLength": 500 },
+        "authorRole": { "type": "string", "enum": ["student", "mentor", "admin"] },
+        "kind": { "type": "string", "enum": ["discussion", "project"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2500 },
+        "codeSnippet": { "type": "string", "maxLength": 2500 },
+        "projectUrl": { "type": "string", "maxLength": 300 },
+        "tags": { "type": "array", "description": "Bounded max 5 tags" },
+        "likesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "authorName", "authorUsername", "authorRole", "kind", "title", "body", "likesCount", "createdAt", "updatedAt"]
+    },
+    "CommunityReply": {
+      "title": "CommunityReply",
+      "description": "Reply to a community discussion or project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorPhotoURL": { "type": "string", "maxLength": 500 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorUid", "authorName", "body", "createdAt"]
+    },
+    "StudyGroup": {
+      "title": "StudyGroup",
+      "description": "Collaborative Python study group.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 400 },
+        "topic": { "type": "string", "maxLength": 60 },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "All Levels"] },
+        "creatorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "maxLength": 80 },
+        "memberCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "topic", "level", "creatorUid", "creatorName", "memberCount", "createdAt"]
+    },
+    "StudyGroupMember": {
+      "title": "StudyGroupMember",
+      "description": "Membership record inside a study group subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "joinedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Student problem report or support inquiry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "enum": ["bug", "lesson", "account", "feedback", "other"] },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "in_review", "resolved"] },
+        "adminReply": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "displayName", "category", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only security and administration audit record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "maxLength": 80 },
+        "actorRole": { "type": "string", "enum": ["admin", "mentor", "student"] },
+        "action": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorName", "actorRole", "action", "targetType", "targetId", "summary", "createdAt"]
+    },
+    "BootstrapConfig": {
+      "title": "BootstrapConfig",
+      "description": "Immutable one-time admin initialization marker (zero PII).",
+      "type": "object",
+      "properties": {
+        "initialized": { "type": "boolean" },
+        "initializedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["initialized", "initializedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Verified administrator presence markers."
+    },
+    "/mentors/{mentorId}": {
+      "schema": { "$ref": "#/entities/MentorRecord" },
+      "description": "Authorized mentor presence and specialty records."
+    },
+    "/mentorInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/MentorInvite" },
+      "description": "Admin-managed mentor invitations."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public-safe student, mentor, and admin profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII (email, phone, preferences) restricted to owner or admin."
+    },
+    "/studentActivity/{userId}": {
+      "schema": { "$ref": "#/entities/StudentActivity" },
+      "description": "Live presence heartbeats for Student Tracker."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Course catalog metadata."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Course lesson catalog metadata."
+    },
+    "/lessonProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Per-student lesson completion and bookmarks."
+    },
+    "/practiceSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/PracticeSubmission" },
+      "description": "Student Python practice submissions."
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/AchievementUnlock" },
+      "description": "Unlocked student achievement badges."
+    },
+    "/dailyActivity/{activityId}": {
+      "schema": { "$ref": "#/entities/DailyActivity" },
+      "description": "Daily activity buckets for heatmaps and charts."
+    },
+    "/studyGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/StudyGoal" },
+      "description": "Personal study planner goals and reminders."
+    },
+    "/mentorAssignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/MentorAssignment" },
+      "description": "Mentor-to-student pairings managed by admins."
+    },
+    "/mentorNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/MentorNote" },
+      "description": "Mentor and admin notes about assigned students."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Platform and mentor announcements."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User inbox notifications."
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Community discussions and shared projects."
+    },
+    "/communityPosts/{postId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/CommunityReply" },
+      "description": "Replies under community posts."
+    },
+    "/studyGroups/{groupId}": {
+      "schema": { "$ref": "#/entities/StudyGroup" },
+      "description": "Student study groups."
+    },
+    "/studyGroups/{groupId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/StudyGroupMember" },
+      "description": "Subcollection of study group members."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Support inquiries and problem reports."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only audit trail readable only by admins."
+    },
+    "/systemConfig/{docId}": {
+      "schema": { "$ref": "#/entities/BootstrapConfig" },
+      "description": "Immutable one-time system bootstrap flag containing no PII."
+    }
+  }
+}

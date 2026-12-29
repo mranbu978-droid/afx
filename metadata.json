@@ -1,0 +1,6 @@
+{
+  "name": "StellarX",
+  "description": "Code. Learn. Grow. — Premium Python learning and student management platform with live progress tracking, interactive lessons, and dedicated Student, Mentor, and Admin portals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
