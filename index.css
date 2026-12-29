@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-stellar-bg: #08090d;
+  --color-stellar-surface: #0e1018;
+  --color-stellar-elevated: #141724;
+  --color-stellar-purple: #9d6bd6;
+  --color-stellar-violet: #6b4ce6;
+  --color-stellar-blue: #4f8cff;
+  --color-stellar-gold: #f7b733;
+  --color-stellar-gold-soft: #ffd36a;
+  --color-stellar-emerald: #00e68a;
+  --color-stellar-amber: #ff9f1c;
+  --color-stellar-rose: #ff5b6e;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #08090d;
+    color: #f2f0fb;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #08090d;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Outfit", system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: linear-gradient(155deg, rgba(22, 24, 38, 0.72), rgba(10, 11, 18, 0.82));
+  border: 1px solid rgba(157, 107, 214, 0.22);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-panel-solid {
+  background: linear-gradient(155deg, rgba(20, 22, 34, 0.96), rgba(11, 12, 20, 0.98));
+  border: 1px solid rgba(157, 107, 214, 0.22);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-hover {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.glass-hover:hover {
+  border-color: rgba(247, 183, 51, 0.38);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 28px rgba(157, 107, 214, 0.14);
+}
+
+.stellar-text-gradient {
+  background: linear-gradient(120deg, #ffd36a 0%, #f7b733 36%, #b48ef2 78%, #6aa4ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stellar-gold-ring {
+  background: conic-gradient(from 0deg, #f7b733, #ffd36a, #9d6bd6, #4f8cff, #f7b733);
+}
+
+.stellar-btn-primary {
+  background: linear-gradient(125deg, #f7b733 0%, #ffd36a 50%, #e6a020 100%);
+  color: #100c04;
+  font-weight: 700;
+  box-shadow: 0 8px 28px rgba(247, 183, 51, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.stellar-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 34px rgba(247, 183, 51, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  filter: brightness(1.04);
+}
+
+.stellar-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.stellar-btn-secondary {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f2f0fb;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.stellar-btn-secondary:hover:not(:disabled) {
+  background: rgba(157, 107, 214, 0.14);
+  border-color: rgba(157, 107, 214, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #08090d;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(157, 107, 214, 0.3);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(247, 183, 51, 0.45);
+}
